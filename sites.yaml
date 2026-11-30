@@ -1,0 +1,7 @@
+- name: ingress-node-firewall
+  displayName:
+    en: Alauda Ingress Node Firewall
+    zh: Alauda Ingress Node Firewall
+  base: /ingress-node-firewall
+  version: "5.0"
+  repo: https://github.com/alauda/ingress-node-firewall-docs

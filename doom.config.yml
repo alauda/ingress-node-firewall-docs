@@ -1,0 +1,15 @@
+title: Alauda Container Platform Ingress Node Firewall
+logoText: Ingress Node Firewall
+logo: /logo.jpg
+lang: en
+root: docs
+api:
+  crds:
+    - docs/shared/crds/**/*.{yaml,yml}
+  openapis:
+    - docs/shared/openapis/**/*.{json,yaml,yml}
+permission:
+  functionresources:
+    - docs/shared/functionresources/*.{yaml,yml}
+  roletemplates:
+    - docs/shared/roletemplates/*.{yaml,yml}

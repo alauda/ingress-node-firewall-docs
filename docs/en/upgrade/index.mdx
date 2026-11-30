@@ -1,0 +1,24 @@
+---
+weight: 10
+i18n:
+  title:
+    en: Upgrade
+    zh: Upgrade
+---
+
+# Upgrade
+
+Upgrade INFW through the ACP Marketplace or the platform component upgrade
+workflow. Before upgrading, record the current CSV and verify that the target
+ACP release contains the requested `ingress-node-firewall-operator` package.
+
+After the upgrade, verify:
+
+1. The CSV is `Succeeded`.
+2. The controller manager and daemon Pods are Ready.
+3. Existing `IngressNodeFirewall` objects return to `Synchronized`.
+4. A representative Allow or Deny connection test still has the expected
+   result.
+
+Do not mix an INFW bundle from one ACP release with controller or daemon images
+from another release.
