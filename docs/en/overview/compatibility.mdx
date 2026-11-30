@@ -1,0 +1,21 @@
+---
+weight: 30
+title: Compatibility and limitations
+---
+
+# Compatibility and limitations
+
+- INFW filters ingress traffic on node interfaces. It does not implement
+  namespace isolation or Service load balancing.
+- `IngressNodeFirewallConfig` is a cluster singleton. Create it in the
+  Operator installation namespace with the fixed name
+  `ingressnodefirewallconfig`.
+- The ACP default deployment uses the INFW self-managed XDP dataplane.
+- Nodes must provide the BPF, XDP, bpffs, and privileged execution capabilities
+  required by the daemon.
+- The bpfman mode has additional kernel and runtime requirements. On SLE Micro
+  5.5, the default XDP+TCX combination is not compatible with the tested
+  kernel; use the documented XDP-only configuration only after validating the
+  target kernel and bpfman image together.
+- Always verify node labels and interface names before applying a production
+  rule.

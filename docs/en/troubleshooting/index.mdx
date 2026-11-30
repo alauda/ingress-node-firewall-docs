@@ -1,0 +1,42 @@
+---
+weight: 10
+i18n:
+  title:
+    en: Troubleshooting
+    zh: Troubleshooting
+---
+
+# Troubleshooting
+
+## The daemon is not ready
+
+Check Pods, events, and daemon logs:
+
+```shell
+kubectl -n <operator-namespace> get pods \
+  -l app=ingress-node-firewall-daemon -o wide
+kubectl -n <operator-namespace> get events --sort-by=.lastTimestamp
+kubectl -n <operator-namespace> logs \
+  daemonset/ingress-node-firewall-daemon -c daemon --tail=200
+```
+
+Verify that the selected nodes provide BPF, XDP, bpffs, and privileged
+execution capabilities. Confirm that every configured interface exists on the
+selected nodes.
+
+## The NodeState reports `Error`
+
+Check the firewall resource and NodeState objects, then verify the node
+selector, interface names, source CIDRs, protocol-specific fields, and unique
+rule order values:
+
+```shell
+kubectl get ingressnodefirewall <firewall-name> -o yaml
+kubectl -n <operator-namespace> get ingressnodefirewallnodestates -o yaml
+```
+
+## Synchronized status but traffic is allowed
+
+Confirm that the test traffic reaches the selected node and interface. Check
+for a different host firewall, security group, or network path determining the
+result. Collect daemon logs before changing the rule.

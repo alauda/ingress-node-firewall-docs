@@ -1,0 +1,16 @@
+---
+weight: 10
+i18n:
+  title:
+    en: Overview
+    zh: Overview
+---
+
+# Overview
+
+The Alauda Ingress Node Firewall (INFW) Operator filters ingress traffic at
+selected Kubernetes node interfaces. It applies `Allow` and `Deny` rules to
+source CIDRs, protocols, ports, and ICMP types through an eBPF dataplane.
+
+INFW protects node ingress traffic. It is separate from `NetworkPolicy`,
+Service load balancing, and namespace isolation.
