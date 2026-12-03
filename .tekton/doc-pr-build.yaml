@@ -1,7 +1,7 @@
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
-  # The parent product docs repository requires the doc-pr-build check on
+  # acp-docs requires the check "Pipelines as Code CI / doc-pr-build-container-platform" on
   # its stable branches: keep this name as it is.
   name: doc-pr-build-ingress-node-firewall
   annotations:
