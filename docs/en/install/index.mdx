@@ -1,0 +1,26 @@
+---
+weight: 10
+i18n:
+  title:
+    en: Installation
+    zh: Installation
+---
+
+# Installation
+
+1. Open **Administrator** > **Marketplace** > **OperatorHub**.
+2. Search for **Ingress Node Firewall Operator**.
+3. Select the `stable` channel and install the Operator in the target
+   namespace.
+4. Confirm that the Operator CSV reaches `Succeeded` and that the controller
+   manager Pod is `Running`.
+
+The installation provides these CRDs:
+
+- `ingressnodefirewallconfigs.ingressnodefirewall.openshift.io`
+- `ingressnodefirewalls.ingressnodefirewall.openshift.io`
+- `ingressnodefirewallnodestates.ingressnodefirewall.openshift.io`
+
+The Operator is delivered as an OLM package, not as a standalone Helm chart.
+The node daemon requires privileged execution and access to BPF, XDP, and
+bpffs on the selected nodes.
