@@ -15,7 +15,7 @@ metadata:
         )
       )
 spec:
-  # `tasks` is the budget for all tasks together, not per task - a run whose
+  # `tasks` is the budget for all tasks together, not per task — a run whose
   # steps add up past it is cancelled wherever it happens to be, and everything
   # already done is thrown away because `upload-translations` runs last.
   #
