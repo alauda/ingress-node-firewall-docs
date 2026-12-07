@@ -37,18 +37,6 @@ with a similar version.
 - Delivers the controller, daemon, bytecode, and `kube-rbac-proxy` images in
   the OLM Operator package.
 
-## Preview limitations
-
-- This release is intended for evaluation and validation. It has no committed
-  maintenance end date.
-- The default ACP deployment uses the self-managed XDP dataplane. Nodes must
-  provide the BPF, XDP, bpffs, and privileged execution capabilities required by
-  the daemon.
-- The bpfman mode has additional kernel and runtime requirements. On SLE Micro
-  5.5, the default XDP+TCX combination is not compatible with the tested
-  kernel; validate the documented XDP-only configuration with the target
-  kernel and bpfman image before use.
-
 ## Upgrade notes
 
 Before upgrading, record the current CSV and verify that the target ACP release
