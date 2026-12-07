@@ -1,0 +1,47 @@
+---
+weight: 30
+---
+
+# Release Notes
+
+This page describes the initial `v5.0.0` Ingress Node Firewall (INFW) Preview
+release for Alauda Container Platform.
+
+## Release identifiers
+
+| Item | Value |
+| --- | --- |
+| INFW release | `v5.0.0` |
+| Package name | `ingress-node-firewall-operator` |
+| Bundle | `v5.0.0-build.20261204065020` |
+| Package channel | `stable` |
+| Package stage | Preview (`beta`) |
+| Supported package variants | `amd64`, `arm64`, and `ALL` |
+| Previous release | None; initial INFW Preview release |
+| ACP target | ACP 4.5 planned; verify the target ACP release before installation |
+| Lifecycle | See [Lifecycle Policy](./lifecycle_policy.mdx) |
+
+The bundle and package versions identify immutable CI-built artifacts. Use the
+package URL supplied by the release owner and do not substitute an older build
+with a similar version.
+
+## Included capabilities
+
+- Filters ingress traffic at selected Kubernetes node interfaces with an eBPF
+  dataplane.
+- Applies `Allow` and `Deny` rules to source CIDRs, protocols, ports, and ICMP
+  types through the `IngressNodeFirewall` resource.
+- Manages node firewall configuration through the
+  `IngressNodeFirewallConfig` resource and reports node synchronization through
+  `IngressNodeFirewallNodeState` resources.
+- Delivers the controller, daemon, bytecode, and `kube-rbac-proxy` images in
+  the OLM Operator package.
+
+## Upgrade notes
+
+Before upgrading, record the current CSV and verify that the target ACP release
+contains the requested `ingress-node-firewall-operator` package. After the
+upgrade, verify that the CSV is `Succeeded`, the controller and daemon Pods
+are Ready, existing `IngressNodeFirewall` objects return to `Synchronized`,
+and a representative Allow or Deny connection test has the expected result.
+See [Upgrade](../upgrade/index.mdx) for the complete procedure.

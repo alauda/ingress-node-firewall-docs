@@ -5,12 +5,22 @@ title: Product delivery
 
 # Product delivery
 
-ACP delivers INFW as an OLM Operator package. The current ACP master build is
+ACP delivers INFW as an OLM Operator package. The current Preview build is
 based on upstream `ingress-node-firewall` `5.0.0` and is published as:
 
-- Operator bundle: `v5.0.0-build.20261126103009`
+- Operator bundle: `v5.0.0-build.20261204065020`
 - Catalog channel: `stable`
 - Package name: `ingress-node-firewall-operator`
+- Package stage: Preview (`beta`)
+
+The Preview package is available in three Violet variants:
+
+- `amd64`
+- `arm64`
+- `ALL` (multi-architecture package)
+
+Use the package variant that matches the target cluster architecture. The
+release owner must provide the immutable package URL for the selected variant.
 
 The release package contains the controller, daemon, bytecode, and
 `kube-rbac-proxy` images. Install the package from the ACP Marketplace or from

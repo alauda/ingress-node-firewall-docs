@@ -1,0 +1,38 @@
+---
+weight: 40
+---
+
+# Lifecycle Policy
+
+This page describes the lifecycle policy for the Ingress Node Firewall (INFW)
+Preview release. Preview releases are provided for evaluation and validation
+before a generally available release is approved.
+
+## Lifecycle stages
+
+| Stage | Meaning |
+| --- | --- |
+| Preview | The release is available for evaluation. Documentation and compatibility guidance are provided, but release dates and support duration are not committed. |
+| Active maintenance | Defects and security issues are evaluated for the release. Documentation and upgrade guidance are maintained. |
+| Security maintenance | Security fixes are evaluated; ordinary feature requests are moved to a newer supported release. |
+| End of support | No new fixes, package rebuilds, or compatibility commitments are made for the release. Upgrade to a supported release. |
+
+## Current release
+
+`v5.0.0` with bundle `v5.0.0-build.20261204065020` is a Preview release.
+There is no committed maintenance end date for this Preview release. A later
+release announcement will define the support status and effective dates when a
+release is approved for ongoing support.
+
+Patch builds retain the `v5.0.0-build.<timestamp>` identifier so that an
+immutable bundle and its images can be traced to a CI build. A later patch
+build supersedes an earlier build only when it is explicitly listed in the
+release artifact repository and release notes.
+
+## Upgrade recommendation
+
+Use the package and bundle from the same ACP release. Do not mix an INFW bundle
+from one ACP release with controller or daemon images from another release.
+Before upgrading, follow the [Upgrade](../upgrade/index.mdx) procedure and
+verify the target ACP release contains the requested
+`ingress-node-firewall-operator` package.
